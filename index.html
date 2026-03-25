@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inkwell — Modern Blogging Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo" onclick="showHome()">inkwell<sup>beta</sup></span>
+    <div class="nav-right">
+      <span class="nbadge" id="nbadge"></span>
+      <button class="btn ghost" onclick="showHome()">All posts</button>
+      <button class="btn pri" onclick="newPost()">+ Write</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="home-top">
+      <div class="home-top-inner">
+        <div class="label">Your personal space</div>
+        <h1>Write. Publish.<br><i>Be heard.</i></h1>
+        <p>اپنے خیالات لکھیں، ایڈٹ کریں اور شائع کریں — بالکل modern انداز میں۔</p>
+        <div class="home-top-actions">
+          <button class="btn pri" onclick="newPost()">+ Start writing</button>
+          <button class="btn ghost" onclick="showHome()">Browse posts</button>
+        </div>
+      </div>
+    </div>
+    <div class="posts-meta" id="pmeta"></div>
+    <div class="posts-list" id="plist"></div>
+  </div>
+
+  <!-- READ -->
+  <div id="screen-read" class="screen">
+    <div class="read-nav">
+      <div class="breadcrumb">
+        <span class="link" onclick="showHome()">All posts</span>
+        <span class="sep">/</span>
+        <span class="cur" id="rcat-nav"></span>
+      </div>
+      <div class="read-actions">
+        <button class="btn sm red-btn" onclick="askDel()">Delete</button>
+        <button class="btn sm" onclick="editCur()">Edit</button>
+      </div>
+    </div>
+    <div class="post-article">
+      <div class="cat-pill" id="rcat"></div>
+      <h1 id="rtitle"></h1>
+      <div class="byline">
+        <div class="av" id="rav"></div>
+        <span id="rauthor"></span>
+        <span class="byline-dot">·</span>
+        <span id="rdate"></span>
+        <span class="byline-dot">·</span>
+        <span id="rtime"></span>
+      </div>
+      <div class="article-body" id="rbody"></div>
+      <div class="post-footer-actions">
+        <div class="del-confirm" id="dconf">
+          <span>اس پوسٹ کو ہمیشہ کے لیے حذف کریں؟</span>
+          <div class="del-btns">
+            <button class="btn sm" onclick="document.getElementById('dconf').classList.remove('show')">Cancel</button>
+            <button class="btn sm red-btn" onclick="doDel()">Yes, delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR -->
+  <div id="screen-editor" class="screen">
+    <div class="ed-header">
+      <div class="left">
+        <button class="btn ghost sm" onclick="cancelEd()">← Back</button>
+        <span class="ed-title-label" id="edlabel">New post</span>
+        <span class="ed-hint" id="edhint"></span>
+      </div>
+      <button class="btn pri sm" onclick="savePost()">Publish ✓</button>
+    </div>
+    <div class="ed-body">
+      <div class="fg">
+        <label>Title</label>
+        <input type="text" id="etitle" class="big" placeholder="Your post title..." />
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label>Author</label>
+          <input type="text" id="eauthor" placeholder="Your name" />
+        </div>
+        <div class="fg">
+          <label>Category</label>
+          <select id="ecat">
+            <option>General</option>
+            <option>Literature</option>
+            <option>Travel</option>
+            <option>Philosophy</option>
+            <option>Technology</option>
+            <option>Health</option>
+            <option>Religion</option>
+            <option>Society</option>
+            <option>ادب</option>
+            <option>سفرنامہ</option>
+            <option>فلسفہ</option>
+            <option>معاشرہ</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg with-toolbar">
+        <label>Content</label>
+        <div class="toolbar">
+          <button onclick="wrapTxt('**','**')"><b>B</b></button>
+          <button onclick="wrapTxt('_','_')"><i>I</i></button>
+          <div class="toolbar-sep"></div>
+          <button onclick="insTxt('> ')">❝</button>
+          <button onclick="insTxt('• ')">•</button>
+          <div class="toolbar-sep"></div>
+          <button onclick="insTxt('\n---\n')">—</button>
+        </div>
+        <textarea id="ebody" placeholder="Start writing here..." oninput="updateWC()"></textarea>
+        <div class="wc" id="wcnt">0 words</div>
+      </div>
+      <div class="save-row">
+        <span class="hint" id="shint"></span>
+        <button class="btn pri" onclick="savePost()">Publish ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-dot"></div>
+    <span id="tmsg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
